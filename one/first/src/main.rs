@@ -14,33 +14,34 @@ impl NumberCounter {
     }
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Read each line into Vector and parse into u16 numbers
-    let file = File::open("input").unwrap();
+fn main() {
+    // Read each line into Vector and parse into u32 numbers
+    let input_file = "input";
+    let file = File::open(input_file).expect("Can't open file");
     let reader = BufReader::new(file);
+
     let mut numbers: Vec<u32> = Vec::new();
 
     for line_result in reader.lines() {
-        let line = line_result?;
+        let line = line_result.expect("Cant read line");
         let line = line.trim();
-        numbers.push(line.parse()?);
+        numbers.push(line.parse().expect("Cant parse String into u32"));
     }
 
     // Sort the numbers
     numbers.sort();
 
     let mut counter_vec: Vec<NumberCounter> = Vec::new();
-    let mut current_num = numbers[0];
-    let mut counter = 1;
+    let mut current_num = numbers[0]; // start with the first number
+    let mut counter = 0;
 
     // count each number
     for number in numbers.iter() {
+        counter += 1;
         if *number != current_num {
             counter_vec.push(NumberCounter::new(current_num, counter));
             current_num = *number;
-            counter = 1;
-        } else {
-            counter += 1;
+            counter = 0;
         }
     }
 
@@ -59,6 +60,4 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // calculate the product and with that the final answer
     let product: u32 = ids.iter().product();
     println!("Product: {}", product);
-
-    Ok(())
 }

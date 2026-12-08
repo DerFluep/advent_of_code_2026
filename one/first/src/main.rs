@@ -37,13 +37,15 @@ fn main() {
 
     // count each number
     for number in numbers.iter() {
-        counter += 1;
         if *number != current_num {
             counter_vec.push(NumberCounter::new(current_num, counter));
             current_num = *number;
             counter = 0;
         }
+        counter += 1;
     }
+    // TODO: there must be a solution to include this directly in the loop
+    counter_vec.push(NumberCounter::new(current_num, counter));
 
     // sort by count and reverse
     counter_vec.sort_by_key(|a| a.count);

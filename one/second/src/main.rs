@@ -12,6 +12,10 @@ impl NumberCounter {
     fn new(number: u32, count: u16) -> Self {
         NumberCounter { number, count }
     }
+
+    fn count_up(&mut self) {
+        self.count += 1;
+    }
 }
 
 fn main() {
@@ -32,22 +36,18 @@ fn main() {
     numbers.sort();
 
     let mut counter_vec: Vec<NumberCounter> = Vec::new();
-    let mut current_num = numbers[0]; // start with the first number
-    let mut counter = 0;
 
     // count each number
-    for number in numbers.iter() {
-        if *number != current_num {
-            counter_vec.push(NumberCounter::new(current_num, counter));
-            current_num = *number;
-            counter = 0;
+    counter_vec.push(NumberCounter::new(numbers[0], 1));
+    for n in numbers[1..].iter() {
+        if counter_vec.last().unwrap().number == *n {
+            counter_vec.last_mut().unwrap().count_up();
+        } else {
+            counter_vec.push(NumberCounter::new(*n, 1));
         }
-        counter += 1;
     }
-    // TODO: there must be a solution to include this directly in the loop
-    counter_vec.push(NumberCounter::new(current_num, counter));
 
-    // sort by count and reverse
+    // sort by count
     counter_vec.sort_by_key(|a| a.count);
 
     let mut ids: Vec<u32> = Vec::new();

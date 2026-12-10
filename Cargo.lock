@@ -9,3 +9,7 @@ version = "0.1.0"
 [[package]]
 name = "one_second"
 version = "0.1.0"
+
+[[package]]
+name = "two_first"
+version = "0.1.0"

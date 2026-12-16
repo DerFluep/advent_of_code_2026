@@ -80,7 +80,8 @@ fn main() {
 
     let mut converted = convert_to_vec(file);
     converted.sort();
-    converted.reverse();
+    converted.reverse(); // Sort the vector so the numbers with the longest path way are at the
+    // beginning
     let final_string = convert_to_string(converted);
 
     println!("Total steps: {}", count_steps(final_string));

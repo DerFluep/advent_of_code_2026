@@ -15,6 +15,10 @@ name = "three_first"
 version = "0.1.0"
 
 [[package]]
+name = "three_second"
+version = "0.1.0"
+
+[[package]]
 name = "two_first"
 version = "0.1.0"
 
